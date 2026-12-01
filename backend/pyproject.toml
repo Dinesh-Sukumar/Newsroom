@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "hyperlocal-news-engine"
+version = "0.1.0"
+requires-python = ">=3.11"
+dependencies = [
+  "fastapi==0.165.0", "uvicorn[standard]==0.34.2", "pydantic-settings==2.9.1",
+  "SQLAlchemy==2.0.40", "psycopg[binary]==3.2.6", "alembic==1.15.2",
+  "redis==5.2.1", "celery[redis]==5.4.0", "structlog==25.2.0",
+  "argon2-cffi==23.1.0", "PyJWT==2.15.1", "slowapi==0.1.9", "pgvector==0.4.1",
+  "feedparser==6.0.11", "httpx==0.28.1", "python-docx==1.2.0"
+]
+
+[project.optional-dependencies]
+dev = ["pytest==9.2.0", "httpx==0.28.1", "ruff==0.11.8", "bandit==1.9.4", "pip-audit==2.10.1"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+
+[tool.setuptools.packages.find]
+include = ["app*"]
+exclude = ["tests*"]
